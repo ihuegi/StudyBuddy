@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "949320920526",
+    "project_id": "studybuddytest-536b7",
+    "storage_bucket": "studybuddytest-536b7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:949320920526:android:931c4c134cbbeb97d40f9f",
+        "android_client_info": {
+          "package_name": "com.example.personal_finance_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACww05E5ZmHbw5_jqRD-yAMH-f0Bgjft4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:949320920526:android:63bca2bccfe6bfc5d40f9f",
+        "android_client_info": {
+          "package_name": "com.example.studybuddy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACww05E5ZmHbw5_jqRD-yAMH-f0Bgjft4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
