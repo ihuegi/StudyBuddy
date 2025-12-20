@@ -8,6 +8,7 @@ import com.example.studybuddy.data.StudySession
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.example.studybuddy.data.Assignment
 
 class StudyViewModel : ViewModel() {
     // Timer State
@@ -16,6 +17,8 @@ class StudyViewModel : ViewModel() {
     var currentSubject by mutableStateOf("General Study")
 
     private var timerJob: Job? = null
+
+    var assignmentText by mutableStateOf("")
 
     fun toggleTimer(sessionManager: SessionManager) {
         if (isTimerRunning) {
@@ -52,5 +55,24 @@ class StudyViewModel : ViewModel() {
         val minutes = secondsElapsed / 60
         val seconds = secondsElapsed % 60
         return "%02d:%02d".format(minutes, seconds)
+    }
+
+    fun addAssignment(manager: SessionManager, subject: String) {
+        if (assignmentText.isNotBlank()) {
+            val newAssignment = Assignment(
+                subjectName = subject,
+                taskName = assignmentText
+            )
+            viewModelScope.launch {
+                manager.addAssignment(newAssignment)
+                assignmentText = "" // Clear input
+            }
+        }
+    }
+
+    fun toggleAssignment(manager: SessionManager, assignment: Assignment) {
+        viewModelScope.launch {
+            manager.toggleAssignmentStatus(assignment.id, !assignment.isCompleted)
+        }
     }
 }

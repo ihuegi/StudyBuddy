@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [StudySession::class], version = 1)
+@Database(entities = [StudySession::class, Assignment::class], version = 2)
 abstract class AppDatabase : RoomDatabase() {
 
     // Connects our SessionManager (DAO) to the database
