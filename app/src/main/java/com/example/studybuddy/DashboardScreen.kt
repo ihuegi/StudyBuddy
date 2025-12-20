@@ -34,7 +34,7 @@ fun DashboardScreen(onClassClick: (String) -> Unit, onLogout: () -> Unit) {
             TopAppBar(
                 title = { Text("My Classes") },
                 actions = {
-                    // Logout Button in the top right corner
+
                     IconButton(onClick = {
                         Firebase.auth.signOut()
                         onLogout()
@@ -73,7 +73,7 @@ fun DashboardScreen(onClassClick: (String) -> Unit, onLogout: () -> Unit) {
         }
     }
 
-    // Dialog for adding a new class
+
     if (showDialog) {
         AlertDialog(
             onDismissRequest = { showDialog = false },
@@ -108,10 +108,10 @@ fun SubjectCard(subject: String, onClick: () -> Unit) {
     val db = remember { AppDatabase.getDatabase(context) }
     val manager = db.sessionManager()
 
-    // Fetch time for THIS specific subject
+
     val totalSeconds by manager.getTimeForSubject(subject).collectAsState(initial = 0L)
 
-    // Formatting the time
+
     val timeText = if (totalSeconds == null || totalSeconds == 0L) {
         "No sessions yet"
     } else {

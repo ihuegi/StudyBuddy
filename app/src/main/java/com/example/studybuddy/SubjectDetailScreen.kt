@@ -54,7 +54,7 @@ fun SubjectDetailScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // --- TIMER SECTION ---
+
             Text(
                 text = vm.formatTime(),
                 fontSize = 64.sp,
@@ -79,7 +79,7 @@ fun SubjectDetailScreen(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
 
-            // --- ASSIGNMENTS SECTION ---
+
             Text(
                 text = "Assignments",
                 style = MaterialTheme.typography.titleLarge,
@@ -134,7 +134,7 @@ fun SubjectDetailScreen(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
 
-            // --- SESSION HISTORY SECTION ---
+
             Text(
                 text = "Recent Sessions",
                 style = MaterialTheme.typography.titleLarge,

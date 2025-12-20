@@ -7,14 +7,13 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SessionManager {
-    // --- Timer/Session Functions ---
+
     @Insert
     suspend fun saveCompletedSession(session: StudySession)
 
     @Query("SELECT * FROM sessions ORDER BY timestamp DESC")
     fun getAllStudyHistory(): Flow<List<StudySession>>
 
-    // --- NEW: Assignment Functions ---
     @Insert
     suspend fun addAssignment(assignment: Assignment)
 

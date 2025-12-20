@@ -22,12 +22,12 @@ class StudyViewModel : ViewModel() {
 
     fun toggleTimer(sessionManager: SessionManager) {
         if (isTimerRunning) {
-            // Stopping the timer: Save the session!
+
             saveSession(sessionManager)
             isTimerRunning = false
             timerJob?.cancel()
         } else {
-            // Starting the timer
+
             isTimerRunning = true
             timerJob = viewModelScope.launch {
                 while (true) {
