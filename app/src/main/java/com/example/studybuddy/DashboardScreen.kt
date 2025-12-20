@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,18 +18,34 @@ import androidx.compose.ui.unit.sp
 import com.example.studybuddy.data.AppDatabase
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen(onClassClick: (String) -> Unit) {
-    // For now, we'll use a local list. Later, we can move this to the Database!
+fun DashboardScreen(onClassClick: (String) -> Unit, onLogout: () -> Unit) {
+    // Local list of subjects
     val subjects = remember { mutableStateListOf("Math", "Science", "History", "Programming") }
     var showDialog by remember { mutableStateOf(false) }
     var newSubjectName by remember { mutableStateOf("") }
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("My Classes") })
+            TopAppBar(
+                title = { Text("My Classes") },
+                actions = {
+                    // Logout Button in the top right corner
+                    IconButton(onClick = {
+                        Firebase.auth.signOut()
+                        onLogout()
+                    }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = "Logout"
+                        )
+                    }
+                }
+            )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showDialog = true }) {
@@ -65,7 +82,8 @@ fun DashboardScreen(onClassClick: (String) -> Unit) {
                 OutlinedTextField(
                     value = newSubjectName,
                     onValueChange = { newSubjectName = it },
-                    label = { Text("Class Name (e.g. Calculus)") }
+                    label = { Text("Class Name (e.g. Calculus)") },
+                    singleLine = true
                 )
             },
             confirmButton = {
